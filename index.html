@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SpacedCards — flash cards lặp lại có hệ thống (Leitner), 3 decks, offline, 0-deps vanilla JS.">
+<title>SpacedCards — Ôn tập theo lịch lặp lại</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">🎓</div>
+    <div class="brand-text">
+      <div class="brand-name">SpacedCards <span class="badge-ver">v1.0</span></div>
+      <div class="tagline">Ôn tập theo lịch lặp lại Leitner — ghi nhớ bền vững</div>
+    </div>
+  </div>
+  <div class="actions">
+    <div class="chip-streak" id="headerStreak" title="Chuỗi ngày học">🔥 0 ngày</div>
+    <div class="chip-due" id="headerDue" title="Số thẻ đến hạn">📅 0 thẻ đến hạn</div>
+  </div>
+</header>
+
+<!-- ========== SELECT SCREEN ========== -->
+<section id="screenSelect" class="screen" aria-label="Chọn bộ thẻ">
+  <div class="due-hero">
+    <div class="due-hero-main">
+      <div class="due-kicker">Hôm nay nên ôn</div>
+      <div class="due-num" id="heroDueCount">0</div>
+      <div class="due-sub">thẻ đến hạn ở tất cả bộ thẻ — ưu tiên thẻ đã qua ngày nhé!</div>
+    </div>
+    <div class="due-hero-emoji">📚</div>
+  </div>
+  <div class="deck-grid" id="deckGrid"></div>
+</section>
+
+<!-- ========== SESSION SCREEN ========== -->
+<section id="screenSession" class="screen hidden" aria-label="Phiên ôn tập">
+  <div class="session-head">
+    <button class="btn btn-ghost" id="btnBack" title="Quay lại (Esc)">← Bộ thẻ</button>
+    <div class="session-title" id="sessionTitle">—</div>
+    <div class="session-progress" id="sessionProgress">0 / 0</div>
+  </div>
+
+  <div class="progressbar" aria-hidden="true"><div class="progressbar-fill" id="sessionBarFill" style="width:0%"></div></div>
+
+  <div class="card-stage">
+    <div class="flip-card" id="flipCard" tabindex="0" role="button" aria-label="Lật thẻ (Space)">
+      <div class="flip-inner" id="flipInner">
+        <div class="flip-face flip-front">
+          <div class="flip-kicker" id="cardKicker">Câu hỏi</div>
+          <div class="flip-text" id="cardFront">—</div>
+          <div class="flip-hint">Nhấn <span class="kbd">Space</span> hoặc bấm thẻ để lật</div>
+        </div>
+        <div class="flip-face flip-back">
+          <div class="flip-kicker ack" id="cardKickerBack">Đáp án</div>
+          <div class="flip-text flip-back-text" id="cardBack">—</div>
+          <div class="flip-hint">Nhấn <span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span> để chấm</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rating-row" id="ratingRow" aria-label="Đánh giá mức độ nhớ">
+    <button class="btn rating rating-fail" id="btnFail" title="1 — Chưa nhớ">
+      <span class="rating-emoji">❌</span>
+      <span class="rating-text">Chưa nhớ</span>
+      <span class="rating-hint kbd">1</span>
+    </button>
+    <button class="btn rating rating-ok" id="btnOk" title="2 — Hơi nhớ">
+      <span class="rating-emoji">🤏</span>
+      <span class="rating-text">Hơi nhớ</span>
+      <span class="rating-hint kbd">2</span>
+    </button>
+    <button class="btn rating rating-easy" id="btnEasy" title="3 — Dễ nhớ">
+      <span class="rating-emoji">✅</span>
+      <span class="rating-text">Dễ</span>
+      <span class="rating-hint kbd">3</span>
+    </button>
+  </div>
+  <div class="footer-hint">Đặt lịch: ❌ → mai · 🤏 → 3 ngày · ✅ → 10 ngày · Esc để quay lại</div>
+</section>
+
+<!-- ========== DONE SCREEN ========== -->
+<section id="screenDone" class="screen hidden" aria-label="Hoàn thành phiên">
+  <div class="done-card">
+    <div class="done-emoji">🎉</div>
+    <h2 id="doneTitle">Hôm nay đã xong toàn bộ!</h2>
+    <p id="doneSub">Phiên ôn hôm nay của bạn đã được hoàn tất. Cảm ơn bạn đã chăm chỉ!</p>
+    <div class="done-stats" id="doneStats"></div>
+    <button class="btn btn-primary" id="btnBackDone">← Quay lại danh sách</button>
+  </div>
+</section>
+
+<footer class="footer">
+  SpacedCards v1.0 · lưu localStorage · phím
+  <span class="kbd">Space</span> lật thẻ · <span class="kbd">1</span> <span class="kbd">2</span> <span class="kbd">3</span> chấm · <span class="kbd">Esc</span> quay lại
+</footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

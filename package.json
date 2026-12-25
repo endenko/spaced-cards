@@ -1,0 +1,19 @@
+{
+  "name": "spaced-cards",
+  "version": "1.0.0",
+  "description": "SpacedCards — spaced-repetition flashcard app (Leitner intervals, 3 decks, offline, 0-deps vanilla JS)",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/"
+  },
+  "author": "user",
+  "license": "MIT",
+  "keywords": [
+    "flashcards",
+    "spaced-repetition",
+    "srs",
+    "learning",
+    "vanilla"
+  ]
+}
